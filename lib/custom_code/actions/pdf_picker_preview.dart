@@ -53,8 +53,8 @@ class PdfPickerRasterizerAction {
           CapturedReceiptPage(
             pageIndex: i - 1,
             bytes: pageImage.bytes,
-            width: pageImage.width,
-            height: pageImage.height,
+            width: pageImage.width ?? (page.width * 2).toInt(),
+            height: pageImage.height ?? (page.height * 2).toInt(),
           ),
         );
       }

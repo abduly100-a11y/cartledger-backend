@@ -126,7 +126,7 @@ class CartLedgerTheme {
         onError: Colors.white,
       ),
       fontFamily: CartLedgerTypography.fontFamily,
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         color: CartLedgerColors.bgSurface,
         elevation: 0,
         shape: RoundedRectangleBorder(
