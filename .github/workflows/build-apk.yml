@@ -30,10 +30,15 @@ jobs:
       - name: Create Native Android Project Files
         run: |
           flutter create . --platforms=android --org=com.cartledger --project-name=cartledger
+          
           # Inject Camera and Internet permissions into AndroidManifest
           sed -i '/<application/i \    <uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />' android/app/src/main/AndroidManifest.xml
+          
           # Set App Label to CartLedger
           sed -i 's/android:label="cartledger"/android:label="CartLedger"/' android/app/src/main/AndroidManifest.xml
+          
+          # Force compileSdk to 36 for modern plugin compatibility (file_picker, lifecycle)
+          sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 36/' android/app/build.gradle
 
       - name: Install Flutter Packages
         run: flutter pub get
