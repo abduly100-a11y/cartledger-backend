@@ -32,8 +32,9 @@ jobs:
             echo "::error::The secret SUPABASE_ACCESS_TOKEN is empty or not set in GitHub Repository Secrets!"
             exit 1
           fi
+          export SUPABASE_YES=true
           echo "Deploying edge functions to project: ${PROJECT_ID}"
-          supabase functions deploy process-receipt --remote="${PROJECT_ID}" --yes
-          supabase functions deploy ask-receipts --remote="${PROJECT_ID}" --yes
-          supabase functions deploy export-data --remote="${PROJECT_ID}" --yes
-          supabase functions deploy delete-account --remote="${PROJECT_ID}" --yes
+          supabase --yes functions deploy process-receipt --remote="${PROJECT_ID}"
+          supabase --yes functions deploy ask-receipts --remote="${PROJECT_ID}"
+          supabase --yes functions deploy export-data --remote="${PROJECT_ID}"
+          supabase --yes functions deploy delete-account --remote="${PROJECT_ID}"
