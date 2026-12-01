@@ -1,0 +1,49 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Build CartLedger Release APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java (JDK 17)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Flutter SDK
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Create Native Android Project Files
+        run: |
+          flutter create . --platforms=android --org=com.cartledger --project-name=cartledger
+          # Inject Camera and Internet permissions into AndroidManifest
+          sed -i '/<application/i \    <uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />' android/app/src/main/AndroidManifest.xml
+          # Set App Label to CartLedger
+          sed -i 's/android:label="cartledger"/android:label="CartLedger"/' android/app/src/main/AndroidManifest.xml
+
+      - name: Install Flutter Packages
+        run: flutter pub get
+
+      - name: Build Android Release APK
+        run: flutter build apk --release
+
+      - name: Upload CartLedger APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CartLedger-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
