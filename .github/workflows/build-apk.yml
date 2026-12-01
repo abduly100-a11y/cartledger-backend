@@ -46,17 +46,18 @@ jobs:
             sed -i 's/compileSdkVersion flutter.compileSdkVersion/compileSdkVersion 36/' android/app/build.gradle || true
           fi
 
-          # Disable compile SDK validation in gradle.properties
-          echo "android.experimental.disableCompileSdkChecks=true" >> android/gradle.properties
-          echo "android.suppressUnsupportedCompileSdk=36" >> android/gradle.properties
-
-          # Disable AarMetadata checks across all plugins in build.gradle.kts
+          # Force compileSdk 36 across all plugin subprojects (file_picker, app_links, lifecycle)
           if [ -f android/build.gradle.kts ]; then
             cat << 'EOF' >> android/build.gradle.kts
 
           subprojects {
-              tasks.matching { it.name.contains("AarMetadata") }.configureEach {
-                  enabled = false
+              afterEvaluate {
+                  if (project.hasProperty("android")) {
+                      val android = project.extensions.findByName("android")
+                      if (android is com.android.build.gradle.BaseExtension) {
+                          android.compileSdkVersion(36)
+                      }
+                  }
               }
           }
           EOF
@@ -66,9 +67,11 @@ jobs:
             cat << 'EOF' >> android/build.gradle
 
           subprojects {
-              tasks.whenTaskAdded { task ->
-                  if (task.name.contains("AarMetadata")) {
-                      task.enabled = false
+              afterEvaluate { project ->
+                  if (project.hasProperty("android")) {
+                      project.android {
+                          compileSdkVersion 36
+                      }
                   }
               }
           }
