@@ -7,6 +7,7 @@ import '../theme/design_tokens.dart';
 import '../models/ledger_models.dart';
 import '../services/supabase_service.dart';
 import '../services/edge_functions_api.dart';
+import '../services/app_config.dart';
 import '../components/reusable_components.dart';
 
 class AskReceiptsScreen extends StatefulWidget {
@@ -68,7 +69,7 @@ class _AskReceiptsScreenState extends State<AskReceiptsScreen> {
     _scrollToBottom();
 
     final api = EdgeFunctionsApi(
-      functionsBaseUrl: 'https://placeholder-project.supabase.co/functions/v1',
+      functionsBaseUrl: AppConfig.functionsBaseUrl,
     );
 
     try {

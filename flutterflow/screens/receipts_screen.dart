@@ -7,6 +7,7 @@ import '../theme/design_tokens.dart';
 import '../models/ledger_models.dart';
 import '../services/supabase_service.dart';
 import '../services/edge_functions_api.dart';
+import '../services/app_config.dart';
 import '../app_state/app_state.dart';
 import '../custom_code/actions/multi_page_capture.dart';
 import '../custom_code/actions/pdf_picker_preview.dart';
@@ -236,7 +237,7 @@ class _ReceiptsScreenState extends State<ReceiptsScreen> with SingleTickerProvid
       final receiptId = result['receipt_id'] as String;
 
       final functionsApi = EdgeFunctionsApi(
-        functionsBaseUrl: 'https://placeholder-project.supabase.co/functions/v1',
+        functionsBaseUrl: AppConfig.functionsBaseUrl,
       );
 
       try {

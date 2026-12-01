@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../theme/design_tokens.dart';
 import '../services/supabase_service.dart';
 import '../services/edge_functions_api.dart';
+import '../services/app_config.dart';
 import '../app_state/app_state.dart';
 import '../components/reusable_components.dart';
 
@@ -25,7 +26,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     setState(() => _isExporting = true);
 
     final api = EdgeFunctionsApi(
-      functionsBaseUrl: 'https://placeholder-project.supabase.co/functions/v1',
+      functionsBaseUrl: AppConfig.functionsBaseUrl,
     );
 
     try {
@@ -96,7 +97,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (confirmed != true) return;
 
     final api = EdgeFunctionsApi(
-      functionsBaseUrl: 'https://placeholder-project.supabase.co/functions/v1',
+      functionsBaseUrl: AppConfig.functionsBaseUrl,
     );
 
     try {
