@@ -46,18 +46,16 @@ jobs:
             sed -i 's/compileSdkVersion flutter.compileSdkVersion/compileSdkVersion 36/' android/app/build.gradle || true
           fi
 
-          # Force compileSdk 36 across all plugin subprojects (file_picker, app_links, lifecycle)
+          # Force compileSdk 36 across all subprojects via reflection (zero import dependencies)
           if [ -f android/build.gradle.kts ]; then
             cat << 'EOF' >> android/build.gradle.kts
 
           subprojects {
               afterEvaluate {
-                  if (project.hasProperty("android")) {
-                      val android = project.extensions.findByName("android")
-                      if (android is com.android.build.gradle.BaseExtension) {
-                          android.compileSdkVersion(36)
-                      }
-                  }
+                  try {
+                      val androidExt = project.extensions.findByName("android")
+                      androidExt?.javaClass?.getMethod("compileSdkVersion", Int::class.javaPrimitiveType)?.invoke(androidExt, 36)
+                  } catch (_: Throwable) {}
               }
           }
           EOF
